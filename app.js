@@ -1,4 +1,3 @@
-import { body, validationResult } from "express-validator";
 import express from "express"
 import path from "path"
 import { usersRouter } from "./routes/usersRouter.js";
