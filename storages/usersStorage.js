@@ -10,4 +10,22 @@ class UsersStorage {
         this.storage[id] = { id, firstName, lastName}
         this.id++;
     }
+
+    getUsers() {
+        return Object.values(this.storage);
+    }
+
+    getUser(id) {
+        return this.storage[id];
+    }
+
+    updateUser(id, { firstName, lastName}) {
+        this.storage[id] = { id, firstName, lastName }
+    }
+
+    deleteUser(id) {
+        delete this.storage[id];
+    }
 }
+
+export default new UsersStorage();
