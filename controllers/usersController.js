@@ -1,4 +1,4 @@
-import usersStorage from "../storages/usersStorage";
+import usersStorage from "../storages/usersStorage.js";
 
 export const usersListGet = (req, res) => {
     res.render("index", {
