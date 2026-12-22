@@ -7,7 +7,7 @@ const app = express()
 app.set("views", path.join(import.meta.dirname, "/views"));
 app.set("view engine", "ejs");
 
-app.get("/", (req, res) => res.render("index"))
+app.get("/", (req, res) => res.render("index", { description: `<script>alert("Hacked!");</script>` }))
 
 app.listen(3000, (err) => {
     if (err) throw err;
