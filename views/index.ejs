@@ -1,16 +1,19 @@
+<!DOCTYPE html>
 <html>
-    <head>
-        <title>Home</title>
-    </head>
-    <body>
-        <form action="/create" method="POST">
-            <label for="fullName">Full Name:</label>
-            <input placeholder="John Doe" type="text" name="fullName" id="fullName">
-            <button type="submit">Submit</button>
-        </form>
-
-        <div>
-            About me <%= description %>
-        </div>
-    </body>
+<head>
+  <title><%= title %></title>
+</head>
+<body>
+  <h1><%= title %></h1>
+  <ul>
+    <% if (locals.users) { %>
+      <% users.forEach(user => { %>
+        <li>
+          ID: <%= user.id %>, Name: <%= user.firstName %> <%= user.lastName %>
+        </li>
+      <% }); %>
+    <% } %>
+  </ul>
+  <a href="/create">Create a user</a>
+</body>
 </html>
