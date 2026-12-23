@@ -11,6 +11,10 @@
         <li>
           ID: <%= user.id %>, Name: <%= user.firstName %> <%= user.lastName %>
         </li>
+        <li>
+        ID: <%= user.id %>, Name: <%= user.firstName %> <%= user.lastName %>
+        <a href="/<%= user.id %>/update">Update</a>
+        </li>
       <% }); %>
     <% } %>
   </ul>
