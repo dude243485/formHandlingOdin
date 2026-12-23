@@ -1,5 +1,5 @@
 import usersStorage from "../storages/usersStorage.js";
-import { body, validationResult, matchedData } from "express-validator";
+import { body, validationResult, matchedData, query } from "express-validator";
 
 const alphaErr = "must only contain letters.";
 const lengthErr = "must be between 1 and 10 characters";
@@ -22,6 +22,22 @@ const validateUser = [
         .optional({ values: "falsy" })
         .isLength({ max: 200 }).withMessage("Bio must be 200 characters or fewer"),
 ];
+
+const validateSearch = [
+    query("name")
+        .optional()
+        .isString()
+        .withMessage("Name must be a single value ")
+        .bail()
+        .trim(),
+
+    query("email")
+        .optional()
+        .isString()
+        .withMessage("Email must be a single value")
+        .bail()
+        .trim()
+]
 
 
 export const usersListGet = (req, res) => {
@@ -86,3 +102,26 @@ export const usersDeletePost = (req, res) => {
     usersStorage.deleteUser(req.params.id);
     res.redirect("/");
 }
+
+export const usersSearchGet = [
+    validateSearch,
+    (req, res) => {
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            return res.status(400).render("search", {
+                title : "Search users", 
+                search: {},
+                results : null,
+                errors: errors.array(),
+            })
+        }
+
+        const { name = "", email = ""} = matchedData(req);
+        const results = name || email ? usersStorage.searchUsers({ name, email}) : null
+        res.render("search", {
+            title : "Search users",
+            search : { name, email},
+            results
+        })
+    }
+]
