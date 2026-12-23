@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title><%= title %></title></head>
+<body>
+  <h1><%= title %></h1>
+  <%- include("partials/errors.ejs") %>
+  <form action="/search" method="GET">
+    <label for="name">Name:</label>
+    <input type="search" name="name" id="name" value="<%= search.name %>">
+    <label for="email">Email:</label>
+    <input type="search" name="email" id="email" value="<%= search.email %>">
+    <button type="submit">Search</button>
+  </form>
+  <% if (results) { %>
+    <% if (results.length === 0) { %>
+      <p>No users matched.</p>
+    <% } else { %>
+      <ul>
+        <% results.forEach(user => { %>
+          <li><%- include("partials/userDetails.ejs", { user }) %></li>
+        <% }); %>
+      </ul>
+    <% } %>
+  <% } %>
+  <a href="/">Back to home</a>
+</body>
+</html>

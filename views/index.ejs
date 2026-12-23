@@ -10,11 +10,11 @@
       <% users.forEach(user => { %>
         <li>
         <%- include("partials/userDetails.ejs", { user }) %>
-        <a href="/search">Search users</a>
         </li>
       <% }); %>
     <% } %>
   </ul>
+  <a href="/search">Search users</a>
   <a href="/create">Create a user</a>
 </body>
 </html>
