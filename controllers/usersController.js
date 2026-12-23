@@ -69,3 +69,8 @@ export const usersUpdatePost = [
         res.redirect("/");
     }
 ]
+
+export const usersDeletePost = () => {
+    usersStorage.deleteUser(req.params.id);
+    res.redirect("/");
+}
