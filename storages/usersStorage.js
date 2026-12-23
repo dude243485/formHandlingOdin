@@ -26,6 +26,16 @@ class UsersStorage {
     deleteUser(id) {
         delete this.storage[id];
     }
+
+    searchUsers({ name = "", email = "" }) {
+        const n = name.toLowerCase();
+        const e = email.toLowerCase();
+
+        return this.getUsers().filter((user) =>
+            `${user.firstName} ${user.lastName}`.toLowerCase().includes(n)
+            && user.email.toLowerCase().includes(e)
+        );
+    }
 }
 
 export default new UsersStorage();
